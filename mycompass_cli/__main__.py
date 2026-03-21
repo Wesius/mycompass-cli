@@ -47,6 +47,7 @@ def _dispatch() -> None:
         "profile": "Show student profile and grade history",
         "topic": "Show topic detail <section-id> <topic-index-id>",
         "download": "Download a file <url-path> [--dir DIR]",
+        "submit": "Submit file(s) to dropbox <assignment-id> <file>...",
     }
 
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
@@ -243,6 +244,24 @@ def _dispatch() -> None:
                 sys.exit(1)
         from mycompass_cli.download_file import run
         run(dl_path, dl_dir)
+    elif cmd == "submit":
+        if len(sys.argv) < 4:
+            print(
+                "Usage: school submit <assignment-id> <file> [file...]",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        try:
+            submit_aid = int(sys.argv[2])
+        except ValueError:
+            print(
+                "Invalid assignment ID. Provide an integer.",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        submit_files = sys.argv[3:]
+        from mycompass_cli.submit import run
+        run(submit_aid, submit_files)
     else:
         print(f"Unknown command: {cmd}", file=sys.stderr)
         sys.exit(1)
