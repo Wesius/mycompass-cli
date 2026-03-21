@@ -13,6 +13,7 @@ from mycompass_cli.client import (
 
 SECTIONS = [
     "Missing",
+    "Overdue",
     "DueToday",
     "DueTomorrow",
     "DueThisWeek",
@@ -22,6 +23,7 @@ SECTIONS = [
 
 SECTION_LABELS = {
     "Missing": "Missing",
+    "Overdue": "Overdue",
     "DueToday": "Due Today",
     "DueTomorrow": "Due Tomorrow",
     "DueThisWeek": "Due This Week",

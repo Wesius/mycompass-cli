@@ -141,8 +141,9 @@ def run(section_id: int, show_roster: bool = False) -> None:
         print(f"--- Topics ({len(topics)}) ---")
         for topic in topics:
             name = topic.get("Name", "Untitled")
+            topic_idx = topic.get("TopicIndexID", "")
             desc = strip_html(topic.get("Description", ""))
-            print(f"  {name}")
+            print(f"  [{topic_idx}] {name}")
             if desc:
                 truncated = desc[:150]
                 if len(desc) > 150:
@@ -165,10 +166,13 @@ def run(section_id: int, show_roster: bool = False) -> None:
         for dl in downloads:
             desc = dl.get("Description", "Untitled")
             filename = dl.get("FileName", "")
+            url = dl.get("DownloadUrl", "")
             display = desc
             if filename:
                 display += f" ({filename})"
             print(f"  {display}")
+            if url:
+                print(f"    {url}")
 
     if show_roster and isinstance(roster, list) and roster:
         print()

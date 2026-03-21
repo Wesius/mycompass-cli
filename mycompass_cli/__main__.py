@@ -45,6 +45,8 @@ def _dispatch() -> None:
         "news": "Show recent school news [limit]",
         "resources": "List/view school resource board [id]",
         "profile": "Show student profile and grade history",
+        "topic": "Show topic detail <section-id> <topic-index-id>",
+        "download": "Download a file <url-path> [--dir DIR]",
     }
 
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
@@ -202,6 +204,45 @@ def _dispatch() -> None:
     elif cmd == "profile":
         from mycompass_cli.profile import run
         run()
+    elif cmd == "topic":
+        if len(sys.argv) < 4:
+            print(
+                "Usage: school topic <section-id> <topic-index-id>",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        try:
+            t_section_id = int(sys.argv[2])
+            t_topic_index_id = int(sys.argv[3])
+        except ValueError:
+            print(
+                "Invalid IDs. Provide integers.",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        from mycompass_cli.topic import run
+        run(t_section_id, t_topic_index_id)
+    elif cmd == "download":
+        if len(sys.argv) < 3:
+            print(
+                "Usage: school download <url-path> [--dir DIR]",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        dl_path = sys.argv[2]
+        dl_dir = None
+        if "--dir" in sys.argv:
+            dir_idx = sys.argv.index("--dir")
+            if dir_idx + 1 < len(sys.argv):
+                dl_dir = sys.argv[dir_idx + 1]
+            else:
+                print(
+                    "--dir requires a directory path.",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+        from mycompass_cli.download_file import run
+        run(dl_path, dl_dir)
     else:
         print(f"Unknown command: {cmd}", file=sys.stderr)
         sys.exit(1)
